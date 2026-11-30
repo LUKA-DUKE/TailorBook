@@ -1,4 +1,6 @@
-# Tailor Book
+# Tailor Book (Beta)
+
+*Designed by **OJOGBE COMMS SERVICES**.*
 
 **An offline measurement and order book for a seamstress or tailor.** It replaces the paper notebook.
 Built for the **Infinix Hot 9** (Android 10, 2–4 GB RAM), but it runs on any phone with Android 8.0 or newer.
@@ -21,6 +23,9 @@ Built for the **Infinix Hot 9** (Android 10, 2–4 GB RAM), but it runs on any p
 | **Customer profile** | Latest measurements plus older dated sets, order history, **New order with these measurements**, update measurements, edit or archive the customer |
 | **Order detail** | One-tap status (Pending → In progress → Ready → Delivered), add payments, payment history, "PAID" badge, share receipt |
 | **Settings** | Business info and logo, unit, theme (light/dark), daily reminder time, **Back up now / Restore**, **weekly automatic backup**, PIN and fingerprint lock, storage used |
+| **Contact (new)** | One-tap **Call** and **WhatsApp** on each customer. **"Tell customer it's ready"** opens WhatsApp with a ready-made message, including any balance owed |
+| **Edit order (new)** | Change style, delivery date, price or notes after saving. Payments are kept |
+| **Business summary (new)** | Per month: money received, orders taken and their value, orders delivered, new customers, popular styles and fabrics, total still owed. Shareable as text |
 | **Reminders** | One local notification per day (default 08:00) for orders due within 2 days or overdue |
 
 ---
@@ -153,6 +158,11 @@ These versions are known to work together. Android Studio may offer newer ones. 
 ---
 
 ## 5. Build and install guide (no Play Store needed)
+
+### Easiest: download the ready APK
+Every push to `main` is built automatically on GitHub (see `.github/workflows/build-apk.yml`). The newest signed APK is on the repository's **Releases → latest** page as `TailorBook.apk`, and a copy is kept on the `apk` branch. Version names look like `1.0.12-beta`, and the number always goes up, so each new APK installs over the old one and keeps the data.
+
+The permanent signing key (`tailorbook-release.jks` + `keystore.properties`) is stored in the repository so every build can update the installed app. **Keep the repository private**, and never delete or replace the key.
 
 ### A. Build on a computer (one-time internet needed only to download Android Studio and libraries)
 1. Install **Android Studio** (latest stable) from developer.android.com.

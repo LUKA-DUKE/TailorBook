@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.BarChart
 import androidx.compose.material.icons.filled.Clear
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
@@ -65,7 +66,9 @@ import com.tailorbook.app.data.db.CustomerListRow
 import com.tailorbook.app.domain.Dates
 import com.tailorbook.app.domain.Money
 import com.tailorbook.app.domain.PhoneValidator
+import com.tailorbook.app.ui.components.BetaBadge
 import com.tailorbook.app.ui.components.ConfirmDialog
+import com.tailorbook.app.ui.components.DesignerCredit
 import com.tailorbook.app.ui.components.LocalPhoto
 import com.tailorbook.app.ui.components.StatusPill
 import com.tailorbook.app.work.Notifications
@@ -76,6 +79,7 @@ fun HomeScreen(
     onNewCustomer: (resumeDraft: Boolean) -> Unit,
     onOpenCustomer: (Long) -> Unit,
     onSettings: () -> Unit,
+    onSummary: () -> Unit,
     vm: HomeViewModel = hiltViewModel(),
 ) {
     val context = LocalContext.current
@@ -105,10 +109,17 @@ fun HomeScreen(
         topBar = {
             TopAppBar(
                 title = {
-                    Text(settings?.businessName?.ifBlank { null } ?: stringResource(R.string.app_name),
-                        maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(settings?.businessName?.ifBlank { null } ?: stringResource(R.string.app_name),
+                            maxLines = 1, overflow = TextOverflow.Ellipsis, modifier = Modifier.weight(1f, fill = false))
+                        Spacer(Modifier.width(8.dp))
+                        BetaBadge(onDark = true)
+                    }
                 },
                 actions = {
+                    IconButton(onClick = onSummary, modifier = Modifier.heightIn(min = 48.dp)) {
+                        Icon(Icons.Default.BarChart, stringResource(R.string.business_summary))
+                    }
                     IconButton(onClick = onSettings, modifier = Modifier.heightIn(min = 48.dp)) {
                         Icon(Icons.Default.Settings, stringResource(R.string.settings))
                     }
@@ -184,6 +195,7 @@ fun HomeScreen(
                     HorizontalDivider(Modifier.padding(start = 76.dp))
                 }
             }
+            item(key = "credit") { DesignerCredit(Modifier.padding(top = 16.dp)) }
         }
     }
 

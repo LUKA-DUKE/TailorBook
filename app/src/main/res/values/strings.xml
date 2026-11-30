@@ -267,7 +267,7 @@
     <string name="storage_db">Records</string>
     <string name="storage_photos">Photos</string>
     <string name="storage_free">Free space on phone</string>
-    <string name="about_line">Tailor Book %1$s · Works fully offline · No internet permission</string>
+    <string name="about_line">Version %1$s · Works fully offline · No internet permission</string>
 
     <!-- Lock screen -->
     <string name="unlock_title">Enter your PIN</string>
@@ -280,6 +280,45 @@
     <string name="channel_backup">Backup</string>
     <string name="notif_backup_failed_title">Weekly backup could not run</string>
     <string name="notif_backup_failed_text">The backup folder is not available (SD card removed?). Tap to choose a folder.</string>
+
+    <!-- Beta + credit -->
+    <string name="beta">BETA</string>
+    <string name="beta_note">This is a Beta version. Please report anything that looks wrong so it can be fixed.</string>
+    <string name="designed_by_label">Designed by</string>
+    <string name="designer_name">OJOGBE COMMS SERVICES</string>
+    <string name="version_beta">Version %1$s</string>
+    <string name="about">About</string>
+
+    <!-- Contact -->
+    <string name="call">Call</string>
+    <string name="whatsapp">WhatsApp</string>
+    <string name="no_app_found">No app found to do this on this phone.</string>
+    <string name="tell_customer_ready">Tell customer it\'s ready (WhatsApp)</string>
+    <string name="message_customer_whatsapp">Message customer on WhatsApp</string>
+    <string name="your_outfit">outfit</string>
+    <string name="ready_message_balance">Hello %1$s, your %2$s is ready for pickup at %3$s. Balance to pay: %4$s. Thank you!</string>
+    <string name="ready_message_paid">Hello %1$s, your %2$s is ready for pickup at %3$s. Thank you!</string>
+
+    <!-- Edit order -->
+    <string name="edit_order">Edit order</string>
+    <string name="total_below_paid">Total is less than what has been paid (%1$s). The balance will show as zero.</string>
+
+    <!-- Summary -->
+    <string name="business_summary">Business summary</string>
+    <string name="previous_month">Previous month</string>
+    <string name="next_month">Next month</string>
+    <string name="this_month">This month</string>
+    <string name="money_received">Money received</string>
+    <string name="orders_taken">Orders taken</string>
+    <string name="value_of_orders">Value of orders taken</string>
+    <string name="orders_delivered">Orders delivered</string>
+    <string name="new_customers">New customers</string>
+    <string name="still_owed_all">Still owed to you (all customers)</string>
+    <string name="still_owed_hint">Total unpaid balance across every order, as of today.</string>
+    <string name="popular_styles">Popular styles</string>
+    <string name="popular_fabrics">Popular fabrics</string>
+    <string name="share_summary">Share summary</string>
+    <string name="summary_share_text">%1$s: summary for %2$s\nOrders taken: %3$d (worth %4$s)\nMoney received: %5$s\nOrders delivered: %6$d\nNew customers: %7$d\nStill owed (all): %8$s</string>
 
     <plurals name="notif_due_title">
         <item quantity="one">%d order needs attention</item>

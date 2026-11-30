@@ -136,6 +136,36 @@ interface OrderDao {
     )
     suspend fun dueUntil(untilDay: Long): List<DueOrder>
 
+    // ---- Monthly summary ----
+    @Query("SELECT COUNT(*) FROM orders WHERE orderDate BETWEEN :fromDay AND :toDay")
+    suspend fun ordersCountBetween(fromDay: Long, toDay: Long): Int
+
+    @Query("SELECT IFNULL(SUM(totalKobo), 0) FROM orders WHERE orderDate BETWEEN :fromDay AND :toDay")
+    suspend fun ordersValueBetween(fromDay: Long, toDay: Long): Long
+
+    @Query("SELECT IFNULL(SUM(amountKobo), 0) FROM payments WHERE paidAt BETWEEN :fromMillis AND :toMillis")
+    suspend fun paymentsBetween(fromMillis: Long, toMillis: Long): Long
+
+    @Query("SELECT COUNT(*) FROM orders WHERE status = 'DELIVERED' AND deliveryDate BETWEEN :fromDay AND :toDay")
+    suspend fun deliveredBetween(fromDay: Long, toDay: Long): Int
+
+    @Query("SELECT COUNT(*) FROM customers WHERE createdAt BETWEEN :fromMillis AND :toMillis")
+    suspend fun newCustomersBetween(fromMillis: Long, toMillis: Long): Int
+
+    @Query(
+        """
+        SELECT IFNULL(SUM(MAX(o.totalKobo - IFNULL((SELECT SUM(p.amountKobo) FROM payments p WHERE p.orderId = o.id), 0), 0)), 0)
+        FROM orders o JOIN customers c ON c.id = o.customerId WHERE c.archived = 0
+        """
+    )
+    suspend fun outstandingTotal(): Long
+
+    @Query("SELECT style AS label, COUNT(*) AS count FROM orders WHERE orderDate BETWEEN :fromDay AND :toDay AND style != '' GROUP BY style ORDER BY count DESC LIMIT 5")
+    suspend fun topStylesBetween(fromDay: Long, toDay: Long): List<LabelCount>
+
+    @Query("SELECT f.fabricType AS label, COUNT(*) AS count FROM fabric_details f JOIN orders o ON o.id = f.orderId WHERE o.orderDate BETWEEN :fromDay AND :toDay GROUP BY f.fabricType ORDER BY count DESC LIMIT 5")
+    suspend fun topFabricsBetween(fromDay: Long, toDay: Long): List<LabelCount>
+
     @Query("SELECT fabricPhotoPath FROM fabric_details WHERE fabricPhotoPath IS NOT NULL UNION SELECT stylePhotoPath FROM fabric_details WHERE stylePhotoPath IS NOT NULL UNION SELECT photoPath FROM customers WHERE photoPath IS NOT NULL")
     suspend fun allPhotoPaths(): List<String>
 }

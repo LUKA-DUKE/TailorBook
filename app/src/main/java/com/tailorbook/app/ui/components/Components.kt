@@ -301,3 +301,27 @@ fun ClickableField(label: String, value: String, onClick: () -> Unit, error: Str
         Box(Modifier.matchParentSize().clickable(onClick = onClick))
     }
 }
+
+/** Small "BETA" badge shown next to the app name. */
+@Composable
+fun BetaBadge(modifier: Modifier = Modifier, onDark: Boolean = false) {
+    val bg = if (onDark) Color(0xFFF2A541) else MaterialTheme.colorScheme.tertiaryContainer
+    val fg = if (onDark) Color(0xFF412D00) else MaterialTheme.colorScheme.onTertiaryContainer
+    Surface(color = bg, shape = RoundedCornerShape(6.dp), modifier = modifier) {
+        Text(stringResource(R.string.beta), color = fg, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp))
+    }
+}
+
+/** "Designed by OJOGBE COMMS SERVICES" credit line. */
+@Composable
+fun DesignerCredit(modifier: Modifier = Modifier) {
+    Column(modifier.fillMaxWidth().padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Text(stringResource(R.string.designed_by_label), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Text(stringResource(R.string.designer_name), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.primary)
+        Text(stringResource(R.string.version_beta, com.tailorbook.app.BuildConfig.VERSION_NAME), style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}

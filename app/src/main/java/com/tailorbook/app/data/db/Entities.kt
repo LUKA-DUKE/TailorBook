@@ -152,3 +152,5 @@ data class DueOrder(
     val deliveryDate: Long,
     val status: String,
 )
+
+data class LabelCount(val label: String, val count: Int)

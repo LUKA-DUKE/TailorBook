@@ -18,6 +18,7 @@ import com.tailorbook.app.ui.home.HomeScreen
 import com.tailorbook.app.ui.order.OrderDetailScreen
 import com.tailorbook.app.ui.settings.SettingsScreen
 import com.tailorbook.app.ui.setup.SetupScreen
+import com.tailorbook.app.ui.summary.SummaryScreen
 
 object Routes {
     const val SETUP = "setup"
@@ -26,6 +27,7 @@ object Routes {
     const val CUSTOMER = "customer/{customerId}"
     const val ORDER = "order/{orderId}"
     const val SETTINGS = "settings"
+    const val SUMMARY = "summary"
 
     fun home(filter: String? = null) = if (filter == null) "home" else "home?filter=$filter"
     fun entry(mode: EntryMode, customerId: Long = 0, setId: Long = 0, resume: Boolean = false) =
@@ -65,6 +67,7 @@ fun AppNavHost(
                 onNewCustomer = { resume -> nav.navigate(Routes.entry(EntryMode.NEW, resume = resume)) },
                 onOpenCustomer = { nav.navigate(Routes.customer(it)) },
                 onSettings = { nav.navigate(Routes.SETTINGS) },
+                onSummary = { nav.navigate(Routes.SUMMARY) },
             )
         }
         composable(
@@ -100,6 +103,9 @@ fun AppNavHost(
         }
         composable(Routes.ORDER, arguments = listOf(navArgument("orderId") { type = NavType.LongType })) {
             OrderDetailScreen(onBack = { nav.popBackStack() })
+        }
+        composable(Routes.SUMMARY) {
+            SummaryScreen(onBack = { nav.popBackStack() })
         }
         composable(Routes.SETTINGS) {
             SettingsScreen(onBack = { nav.popBackStack() })

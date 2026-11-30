@@ -17,7 +17,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.automirrored.filled.Chat
+import androidx.compose.material.icons.filled.Call
 import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.ui.platform.LocalContext
+import com.tailorbook.app.ui.Contact
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -134,6 +139,17 @@ fun CustomerProfileScreen(
                         if (c.address.isNotBlank()) Text(c.address, style = MaterialTheme.typography.bodySmall)
                         Text(stringResource(R.string.date_registered, Dates.formatMillis(c.createdAt)), style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
+            }
+            item {
+                val context = LocalContext.current
+                Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                    OutlinedButton(onClick = { Contact.call(context, c.phone) }, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
+                        Icon(Icons.Default.Call, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.call))
+                    }
+                    OutlinedButton(onClick = { Contact.whatsApp(context, c.whatsapp) }, modifier = Modifier.weight(1f).heightIn(min = 52.dp)) {
+                        Icon(Icons.AutoMirrored.Filled.Chat, null); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.whatsapp))
                     }
                 }
             }

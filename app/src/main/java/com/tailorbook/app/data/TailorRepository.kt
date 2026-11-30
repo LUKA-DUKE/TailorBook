@@ -44,6 +44,18 @@ data class NewOrder(
     val fabric: FabricDetailEntity,             // orderId filled in on save
 )
 
+data class MonthSummary(
+    val month: java.time.YearMonth,
+    val ordersTaken: Int,
+    val ordersValueKobo: Long,
+    val receivedKobo: Long,
+    val delivered: Int,
+    val newCustomers: Int,
+    val outstandingKobo: Long,
+    val topStyles: List<com.tailorbook.app.data.db.LabelCount>,
+    val topFabrics: List<com.tailorbook.app.data.db.LabelCount>,
+)
+
 data class SavedIds(val customerId: Long, val setId: Long?, val orderId: Long?)
 
 @Singleton
@@ -97,6 +109,12 @@ class TailorRepository @Inject constructor(
     suspend fun getFabric(orderId: Long) = orders.fabric(orderId)
     suspend fun getPayments(orderId: Long) = orders.payments(orderId)
 
+    /** Edits the main order details after saving. Payments are kept as they are. */
+    suspend fun updateOrderDetails(orderId: Long, style: String, deliveryDate: Long, totalKobo: Long, notes: String) {
+        val o = orders.get(orderId) ?: return
+        orders.update(o.copy(style = style.trim(), deliveryDate = deliveryDate, totalKobo = totalKobo, notes = notes.trim()))
+    }
+
     suspend fun setStatus(orderId: Long, status: OrderStatus) = orders.setStatus(orderId, status.name)
 
     suspend fun addPayment(orderId: Long, amountKobo: Long, note: String = "") {
@@ -145,6 +163,26 @@ class TailorRepository @Inject constructor(
             id
         }
         SavedIds(customerId, setId, orderId)
+    }
+
+    /** Figures for one calendar month (fully offline). */
+    suspend fun monthSummary(month: java.time.YearMonth): MonthSummary {
+        val zone = java.time.ZoneId.systemDefault()
+        val fromDay = month.atDay(1).toEpochDay()
+        val toDay = month.atEndOfMonth().toEpochDay()
+        val fromMs = month.atDay(1).atStartOfDay(zone).toInstant().toEpochMilli()
+        val toMs = month.plusMonths(1).atDay(1).atStartOfDay(zone).toInstant().toEpochMilli() - 1
+        return MonthSummary(
+            month = month,
+            ordersTaken = orders.ordersCountBetween(fromDay, toDay),
+            ordersValueKobo = orders.ordersValueBetween(fromDay, toDay),
+            receivedKobo = orders.paymentsBetween(fromMs, toMs),
+            delivered = orders.deliveredBetween(fromDay, toDay),
+            newCustomers = orders.newCustomersBetween(fromMs, toMs),
+            outstandingKobo = orders.outstandingTotal(),
+            topStyles = orders.topStylesBetween(fromDay, toDay),
+            topFabrics = orders.topFabricsBetween(fromDay, toDay),
+        )
     }
 
     suspend fun counts(): Pair<Int, Int> = customers.count() to orders.count()

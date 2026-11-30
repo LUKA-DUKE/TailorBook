@@ -1,6 +1,14 @@
 package com.tailorbook.app.ui.setup
 
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.res.painterResource
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -35,6 +43,8 @@ import com.tailorbook.app.domain.MeasureUnit
 import com.tailorbook.app.domain.NameValidator
 import com.tailorbook.app.domain.PhoneValidator
 import com.tailorbook.app.ui.components.AppTextField
+import com.tailorbook.app.ui.components.BetaBadge
+import com.tailorbook.app.ui.components.DesignerCredit
 import com.tailorbook.app.ui.components.BigButton
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.launch
@@ -66,7 +76,15 @@ fun SetupScreen(onDone: () -> Unit, vm: SetupViewModel = hiltViewModel()) {
             Modifier.fillMaxSize().systemBarsPadding().imePadding().verticalScroll(rememberScrollState()).padding(24.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineSmall)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Image(painterResource(R.drawable.ic_launcher_foreground), null,
+                    Modifier.size(64.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.primary))
+                Spacer(Modifier.width(12.dp))
+                Column {
+                    Text(stringResource(R.string.welcome), style = MaterialTheme.typography.headlineSmall)
+                    BetaBadge()
+                }
+            }
             Text(stringResource(R.string.welcome_text), style = MaterialTheme.typography.bodyLarge)
             Spacer(Modifier.height(8.dp))
             AppTextField(business, { business = it }, stringResource(R.string.business_name_req), capitalization = KeyboardCapitalization.Words,
@@ -86,6 +104,8 @@ fun SetupScreen(onDone: () -> Unit, vm: SetupViewModel = hiltViewModel()) {
             BigButton(stringResource(R.string.start), onClick = {
                 if (businessOk && phoneOk) vm.finish(business, owner, phone, unit, onDone) else showErrors = true
             })
+            Text(stringResource(R.string.beta_note), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            DesignerCredit()
         }
     }
 }

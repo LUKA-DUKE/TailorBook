@@ -58,6 +58,11 @@ import com.tailorbook.app.domain.Dates
 import com.tailorbook.app.domain.Money
 import com.tailorbook.app.domain.OrderStatus
 import com.tailorbook.app.receipt.ReceiptService
+import com.tailorbook.app.data.SettingsRepository
+import com.tailorbook.app.ui.Contact
+import com.tailorbook.app.ui.components.ClickableField
+import com.tailorbook.app.ui.components.showDatePicker
+import androidx.compose.ui.platform.LocalContext
 import com.tailorbook.app.ui.components.BigButton
 import com.tailorbook.app.ui.components.BigOutlinedButton
 import com.tailorbook.app.ui.components.ConfirmDialog
@@ -80,6 +85,7 @@ class OrderDetailViewModel @Inject constructor(
     savedState: SavedStateHandle,
     private val repo: TailorRepository,
     private val receipts: ReceiptService,
+    private val settings: SettingsRepository,
     val images: ImageStore,
 ) : ViewModel() {
     private val orderId: Long = checkNotNull(savedState.get<Long>("orderId"))
@@ -94,6 +100,25 @@ class OrderDetailViewModel @Inject constructor(
     fun setStatus(s: OrderStatus) { viewModelScope.launch { repo.setStatus(orderId, s); flash() } }
     fun markDelivered(settle: Boolean) { viewModelScope.launch { repo.markDelivered(orderId, settle); flash() } }
     fun addPayment(kobo: Long) { viewModelScope.launch { repo.addPayment(orderId, kobo); flash() } }
+    fun updateDetails(style: String, deliveryDate: Long, totalKobo: Long, notes: String) {
+        viewModelScope.launch { repo.updateOrderDetails(orderId, style, deliveryDate, totalKobo, notes); flash() }
+    }
+
+    /** Builds the "your outfit is ready" WhatsApp message, then hands it to [send]. */
+    fun readyMessage(context: android.content.Context, send: (phone: String, message: String) -> Unit) {
+        viewModelScope.launch {
+            val r = order.value ?: return@launch
+            val c = repo.getCustomer(r.order.customerId) ?: return@launch
+            val business = settings.current().businessName.ifBlank { context.getString(R.string.app_name) }
+            val outfit = r.order.style.ifBlank { context.getString(R.string.your_outfit) }
+            val balance = Money.balance(r.order.totalKobo, r.paidKobo)
+            val first = c.name.trim().substringBefore(' ')
+            val msg = if (balance > 0) context.getString(R.string.ready_message_balance, first, outfit, business, Money.format(balance))
+                else context.getString(R.string.ready_message_paid, first, outfit, business)
+            send(c.whatsapp, msg)
+        }
+    }
+
     fun share(asImage: Boolean, includeMeasurements: Boolean) {
         viewModelScope.launch {
             runCatching { receipts.share(orderId, asImage, includeMeasurements) }.onFailure { error.value = it.message }
@@ -112,6 +137,8 @@ fun OrderDetailScreen(onBack: () -> Unit, vm: OrderDetailViewModel = hiltViewMod
     var payOpen by remember { mutableStateOf(false) }
     var deliverOpen by remember { mutableStateOf(false) }
     var includeMeasurements by remember { mutableStateOf(true) }
+    var editOpen by remember { mutableStateOf(false) }
+    val context = LocalContext.current
 
     LaunchedEffect(error) { error?.let { snackbar.showSnackbar(it); vm.error.value = null } }
 
@@ -179,6 +206,11 @@ fun OrderDetailScreen(onBack: () -> Unit, vm: OrderDetailViewModel = hiltViewMod
                     }
                 }
             }
+            BigButton(
+                stringResource(if (status == OrderStatus.READY) R.string.tell_customer_ready else R.string.message_customer_whatsapp),
+                onClick = { vm.readyMessage(context) { phone, msg -> Contact.whatsApp(context, phone, if (status == OrderStatus.READY) msg else null) } },
+            )
+            BigOutlinedButton(stringResource(R.string.edit_order), onClick = { editOpen = true })
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Checkbox(checked = includeMeasurements, onCheckedChange = { includeMeasurements = it })
                 Text(stringResource(R.string.include_measurements))
@@ -205,6 +237,40 @@ fun OrderDetailScreen(onBack: () -> Unit, vm: OrderDetailViewModel = hiltViewMod
                     enabled = text.isNotBlank()) { Text(stringResource(R.string.save)) }
             },
             dismissButton = { TextButton(onClick = { payOpen = false }) { Text(stringResource(R.string.cancel)) } },
+        )
+    }
+    val current = row
+    if (editOpen && current != null) {
+        val o = current.order
+        var style by remember { mutableStateOf(o.style) }
+        var total by remember { mutableStateOf(Money.toInputText(o.totalKobo)) }
+        var notes by remember { mutableStateOf(o.notes) }
+        var delivery by remember { mutableStateOf(o.deliveryDate) }
+        val totalKobo = Money.parseNairaToKobo(total)
+        val valid = totalKobo != null && totalKobo > 0 && delivery >= o.orderDate
+        AlertDialog(
+            onDismissRequest = { editOpen = false },
+            title = { Text(stringResource(R.string.edit_order)) },
+            text = {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.verticalScroll(rememberScrollState())) {
+                    OutlinedTextField(style, { style = it }, label = { Text(stringResource(R.string.field_style)) }, singleLine = true, modifier = Modifier.fillMaxWidth())
+                    ClickableField(stringResource(R.string.field_delivery_date_req), Dates.format(delivery), onClick = {
+                        showDatePicker(context, delivery, o.orderDate) { delivery = it }
+                    })
+                    OutlinedTextField(total, { v -> total = v.filter(Char::isDigit).take(10) }, label = { Text(stringResource(R.string.field_total_req)) },
+                        prefix = { Text("₦") }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        isError = totalKobo == null || totalKobo == 0L, modifier = Modifier.fillMaxWidth())
+                    if (totalKobo != null && totalKobo < current.paidKobo) {
+                        Text(stringResource(R.string.total_below_paid, Money.format(current.paidKobo)), color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall)
+                    }
+                    OutlinedTextField(notes, { notes = it.take(500) }, label = { Text(stringResource(R.string.field_order_notes)) }, minLines = 2, modifier = Modifier.fillMaxWidth())
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = { vm.updateDetails(style, delivery, totalKobo!!, notes); editOpen = false }, enabled = valid) { Text(stringResource(R.string.save)) }
+            },
+            dismissButton = { TextButton(onClick = { editOpen = false }) { Text(stringResource(R.string.cancel)) } },
         )
     }
     if (deliverOpen) {
