@@ -26,7 +26,7 @@ jobs:
       - name: Run unit tests
         run: |
           chmod +x gradlew
-          ./gradlew test --stacktrace
+          ./gradlew testDebugUnitTest --stacktrace
 
       - name: Build signed APK
         run: ./gradlew assembleRelease --stacktrace

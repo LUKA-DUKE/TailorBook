@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
+    alias(libs.plugins.room)
 }
 
 android {
@@ -62,8 +63,9 @@ android {
     }
 }
 
-ksp {
-    arg("room.schemaLocation", "$projectDir/schemas")
+// Room keeps a copy of each database version's layout here, for safe future migrations.
+room {
+    schemaDirectory("$projectDir/schemas")
 }
 
 dependencies {
