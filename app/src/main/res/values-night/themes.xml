@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.TailorBook" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF121413</item>
+        <item name="android:statusBarColor">#FF121413</item>
+    </style>
+</resources>

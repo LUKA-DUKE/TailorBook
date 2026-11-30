@@ -1,0 +1,296 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- All user-facing text lives here so Yoruba, Igbo, Hausa and Pidgin can be added as values-yo, values-ig, values-ha, values-pcm. -->
+<resources>
+    <string name="app_name">Tailor Book</string>
+
+    <!-- General -->
+    <string name="add">Add</string>
+    <string name="back">Back</string>
+    <string name="cancel">Cancel</string>
+    <string name="change">Change</string>
+    <string name="choose">Choose</string>
+    <string name="clear">Clear</string>
+    <string name="delete">Delete</string>
+    <string name="discard">Discard</string>
+    <string name="edit">Edit</string>
+    <string name="later">Later</string>
+    <string name="more">More</string>
+    <string name="next">Next</string>
+    <string name="remove">Remove</string>
+    <string name="save">Save</string>
+    <string name="saved">Saved ✓</string>
+    <string name="settings">Settings</string>
+    <string name="start">Start</string>
+    <string name="update">Update</string>
+    <string name="something_wrong">Something went wrong. Please try again.</string>
+
+    <!-- Setup -->
+    <string name="welcome">Welcome to Tailor Book</string>
+    <string name="welcome_text">Your measurement and order book. Tell us about your shop. You can change this later.</string>
+    <string name="business_name">Business name</string>
+    <string name="business_name_req">Business name *</string>
+    <string name="your_name">Your name</string>
+    <string name="your_phone">Your phone number</string>
+    <string name="offline_promise">Works 100% offline. Your customers\' data stays on this phone.</string>
+
+    <!-- Home -->
+    <string name="new_customer">New customer</string>
+    <string name="tile_due_week">Due this week</string>
+    <string name="tile_overdue">Overdue</string>
+    <string name="tile_unpaid">Unpaid balance</string>
+    <string name="tile_ready">Ready for pickup</string>
+    <string name="search_hint">Search name or phone</string>
+    <string name="filter_on">Showing %1$d customers</string>
+    <string name="show_all">Show all</string>
+    <string name="empty_customers">No customers yet. Tap \"New customer\" to start.</string>
+    <string name="no_customer_found">No customer found</string>
+    <string name="add_as_new">Add \"%1$s\" as new customer</string>
+    <string name="due_on">Due %1$s</string>
+    <string name="overdue_since">Overdue since %1$s</string>
+    <string name="resume_title">Unfinished entry</string>
+    <string name="resume_text">You have an unfinished entry for %1$s. Continue?</string>
+    <string name="continue_entry">Continue</string>
+    <string name="battery_title">Keep reminders working</string>
+    <string name="battery_text">Infinix phones (XOS) may stop apps running in the background. On the next screen tap Battery, then choose \"No restrictions\" or \"Allow background activity\". You can also add Tailor Book to the protected apps list in Phone Master.</string>
+    <string name="open_settings">Open settings</string>
+
+    <!-- Entry wizard -->
+    <string name="title_new_customer">New customer</string>
+    <string name="title_new_order">New order</string>
+    <string name="title_update_measurements">Update measurements</string>
+    <string name="title_edit_customer">Edit customer</string>
+    <string name="step_customer">Customer</string>
+    <string name="step_measurements">Measurements</string>
+    <string name="step_order">Fabric &amp; order</string>
+    <string name="step_summary">Summary</string>
+    <string name="step_x_of_y">Step %1$d of %2$d · %3$s</string>
+    <string name="draft_saved">Draft saved ✓</string>
+    <string name="leave_entry_title">Leave this entry?</string>
+    <string name="leave_entry_text">Keep it as a draft to finish later, or discard it.</string>
+    <string name="keep_draft">Keep draft</string>
+    <string name="duplicate_title">Phone number already saved</string>
+    <string name="duplicate_text">This number belongs to %1$s. Open the existing customer?</string>
+    <string name="open_existing">Open existing</string>
+    <string name="save_as_new">Save as new</string>
+    <string name="share_now_question">Share the receipt now?</string>
+    <string name="include_measurements">Include measurements on receipt</string>
+    <string name="share_pdf">Share receipt (PDF)</string>
+    <string name="share_image">Share as image</string>
+    <string name="share_receipt_with">Share receipt with</string>
+    <string name="share_offline_note">The receipt is made on this phone. WhatsApp needs its own data to send it; Bluetooth and Print do not.</string>
+
+    <!-- Customer fields -->
+    <string name="field_full_name_req">Full name *</string>
+    <string name="field_phone_req">Phone number *</string>
+    <string name="whatsapp_same">WhatsApp same as phone</string>
+    <string name="field_whatsapp">WhatsApp number</string>
+    <string name="field_gender">Gender</string>
+    <string name="female">Female</string>
+    <string name="male">Male</string>
+    <string name="field_address">Address (optional)</string>
+    <string name="customer_photo">Customer photo (optional)</string>
+    <string name="date_registered">Registered %1$s</string>
+    <string name="take_photo">Take photo</string>
+    <string name="choose_photo">Choose from gallery</string>
+    <string name="remove_photo">Remove photo</string>
+    <string name="saving_photo">Saving photo…</string>
+
+    <!-- Measurements -->
+    <string name="unit">Unit</string>
+    <string name="inches">Inches</string>
+    <string name="cm">cm</string>
+    <string name="template">List</string>
+    <string name="measurements_hint">%1$d filled. Leave blank what you don\'t need.</string>
+    <string name="show_other_template">Show other measurements</string>
+    <string name="hide_other_template">Hide other measurements</string>
+    <string name="add_custom_measurement">Add custom measurement</string>
+    <string name="measurement_name">Measurement name</string>
+    <string name="field_notes">Notes</string>
+    <string name="warn_unusual">This looks unusual. Check it?</string>
+    <string name="no_measurements">No measurements yet</string>
+    <string name="measurements_title">Measurements (%1$s)</string>
+
+    <string name="m_bust">Bust</string>
+    <string name="m_under_bust">Under-bust</string>
+    <string name="m_waist">Waist</string>
+    <string name="m_hip">Hip</string>
+    <string name="m_shoulder">Shoulder</string>
+    <string name="m_blouse_length">Blouse length</string>
+    <string name="m_sleeve_length">Sleeve length</string>
+    <string name="m_round_sleeve">Round sleeve</string>
+    <string name="m_armhole">Armhole</string>
+    <string name="m_neck">Neck</string>
+    <string name="m_nipple_to_nipple">Nipple to nipple</string>
+    <string name="m_shoulder_to_nipple">Shoulder to nipple</string>
+    <string name="m_shoulder_to_under_bust">Shoulder to under-bust</string>
+    <string name="m_gown_length">Gown length</string>
+    <string name="m_skirt_length">Skirt length</string>
+    <string name="m_thigh">Thigh</string>
+    <string name="m_knee">Knee</string>
+    <string name="m_trouser_length">Trouser length</string>
+    <string name="m_ankle">Ankle</string>
+    <string name="m_chest">Chest</string>
+    <string name="m_top_length">Top length</string>
+    <string name="m_bottom">Bottom</string>
+    <string name="m_cap_size">Cap size</string>
+
+    <!-- Order fields -->
+    <string name="field_fabric_type_req">Fabric type *</string>
+    <string name="field_fabric_other">Fabric name</string>
+    <string name="field_style">Style / outfit</string>
+    <string name="field_colour">Colour</string>
+    <string name="field_yards">Yards</string>
+    <string name="fabric_photo">Fabric photo</string>
+    <string name="style_photo">Style inspiration photo</string>
+    <string name="field_order_date">Order date</string>
+    <string name="field_delivery_date_req">Delivery date *</string>
+    <string name="in_1_week">+1 week</string>
+    <string name="in_2_weeks">+2 weeks</string>
+    <string name="in_3_weeks">+3 weeks</string>
+    <string name="field_total_req">Total price *</string>
+    <string name="field_deposit">Deposit</string>
+    <string name="field_order_notes">Order notes</string>
+
+    <!-- Labels -->
+    <string name="label_name">Name</string>
+    <string name="label_customer">Customer</string>
+    <string name="label_phone">Phone</string>
+    <string name="label_order_date">Order date</string>
+    <string name="label_delivery_date">Delivery date</string>
+    <string name="label_status">Status</string>
+    <string name="label_style">Style</string>
+    <string name="label_fabric">Fabric</string>
+    <string name="label_colour">Colour</string>
+    <string name="label_yards">Yards</string>
+    <string name="label_notes">Notes</string>
+    <string name="label_total">Total</string>
+    <string name="label_paid">Paid</string>
+    <string name="label_balance">Balance</string>
+
+    <!-- Status -->
+    <string name="status_pending">Pending</string>
+    <string name="status_in_progress">In progress</string>
+    <string name="status_ready">Ready</string>
+    <string name="status_delivered">Delivered</string>
+
+    <!-- Errors -->
+    <string name="err_name">Enter the name (at least 2 letters)</string>
+    <string name="err_phone">Enter a valid Nigerian number, e.g. 0803 123 4567</string>
+    <string name="err_total">Enter the total price</string>
+    <string name="err_amount">Enter a valid amount</string>
+    <string name="err_deposit">Deposit can\'t be more than total</string>
+    <string name="err_delivery">Choose a delivery date</string>
+    <string name="err_delivery_before">Delivery can\'t be before the order date</string>
+    <string name="err_fabric">Choose the fabric type</string>
+
+    <!-- Customer profile -->
+    <string name="whatsapp_x">WhatsApp: %1$s</string>
+    <string name="new_order_with_measurements">New order with these measurements</string>
+    <string name="update_measurements">Update measurements</string>
+    <string name="show_history">Show older measurements (%1$d)</string>
+    <string name="hide_history">Hide older measurements (%1$d)</string>
+    <string name="use_for_order">Use for order</string>
+    <string name="order_history">Order history</string>
+    <string name="no_orders">No orders yet</string>
+    <string name="order_n">Order #%1$d</string>
+    <string name="balance_x">Owes %1$s</string>
+    <string name="paid_badge">PAID</string>
+    <string name="edit_customer">Edit customer</string>
+    <string name="archive_customer">Archive customer</string>
+    <string name="archive_text">The customer will be hidden from your list. Their records stay in the database and in backups.</string>
+    <string name="archive">Archive</string>
+
+    <!-- Order detail -->
+    <string name="money">Money</string>
+    <string name="payments">Payments</string>
+    <string name="add_payment">Add payment</string>
+    <string name="amount">Amount</string>
+    <string name="mark_delivered">Mark as delivered</string>
+    <string name="mark_balance_paid">Did the customer pay the remaining balance?</string>
+    <string name="yes_paid">Yes, paid</string>
+    <string name="no_still_owing">No, still owing</string>
+
+    <!-- Receipt -->
+    <string name="receipt_title">RECEIPT</string>
+    <string name="receipt_no">No. %1$d</string>
+    <string name="receipt_order_details">ORDER DETAILS</string>
+    <string name="receipt_measurements">MEASUREMENTS (%1$s)</string>
+    <string name="paid_in_full">PAID IN FULL</string>
+    <string name="receipt_thanks">Thank you for your patronage!</string>
+    <string name="receipt_generated">Generated %1$s with Tailor Book</string>
+
+    <!-- Settings -->
+    <string name="business_info">Business info</string>
+    <string name="logo">Logo</string>
+    <string name="logo_hint">Shown on receipts</string>
+    <string name="preferences">Preferences</string>
+    <string name="default_unit">Default unit</string>
+    <string name="theme">Theme</string>
+    <string name="theme_system">Phone default</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="reminders">Reminders</string>
+    <string name="reminders_daily">Daily delivery reminder</string>
+    <string name="reminder_time">Reminder time: %1$s</string>
+    <string name="battery_hint">If reminders don\'t show, allow Tailor Book to run in the background (Settings → Apps → Tailor Book → Battery).</string>
+    <string name="backup_restore">Backup &amp; restore</string>
+    <string name="last_backup">Last backup: %1$s</string>
+    <string name="never_backed_up">No backup yet. Back up now to protect your records.</string>
+    <string name="backup_now">Back up now</string>
+    <string name="restore">Restore from backup</string>
+    <string name="auto_backup_weekly">Automatic weekly backup</string>
+    <string name="change_folder">Change folder</string>
+    <string name="run_now">Run now</string>
+    <string name="backup_hint">Save backups to an SD card or USB flash drive so they survive if the phone is lost or damaged.</string>
+    <string name="backup_done">Backup saved: %1$d customers, %2$d orders, %3$s</string>
+    <string name="backup_done_short">Backup saved</string>
+    <string name="auto_backup_on">Weekly backup is on</string>
+    <string name="restore_warning">Restoring replaces ALL records on this phone with the backup. A safety copy of your current data is made first.</string>
+    <string name="choose_file">Choose file</string>
+    <string name="restore_damaged">This backup file is damaged or not a Tailor Book backup. Nothing was changed.</string>
+    <string name="restore_confirm_title">Restore this backup?</string>
+    <string name="restore_confirm_text">Backup from %1$s\n%2$d customers · %3$d orders · %4$d photos\n\nThe app will restart after restoring.</string>
+    <string name="restore_now">Restore now</string>
+    <string name="app_lock">App lock</string>
+    <string name="app_lock_pin">Lock with PIN</string>
+    <string name="use_fingerprint">Use fingerprint</string>
+    <string name="lock_after">Lock after leaving the app</string>
+    <string name="immediately">Immediately</string>
+    <string name="n_minutes">%1$d min</string>
+    <string name="pin_forgot_hint">If you forget the PIN, the only way back in is to clear app data and restore a backup. Keep backups!</string>
+    <string name="set_pin">Set a 4-digit PIN</string>
+    <string name="new_pin">New PIN</string>
+    <string name="confirm_pin">Confirm PIN</string>
+    <string name="pin_mismatch">PINs don\'t match</string>
+    <string name="lock_on">App lock is on</string>
+    <string name="storage">Storage</string>
+    <string name="storage_db">Records</string>
+    <string name="storage_photos">Photos</string>
+    <string name="storage_free">Free space on phone</string>
+    <string name="about_line">Tailor Book %1$s · Works fully offline · No internet permission</string>
+
+    <!-- Lock screen -->
+    <string name="unlock_title">Enter your PIN</string>
+    <string name="use_pin">Use PIN</string>
+    <string name="wrong_pin">Wrong PIN</string>
+    <string name="wait_seconds">Too many tries. Wait %1$d s</string>
+
+    <!-- Notifications -->
+    <string name="channel_reminders">Delivery reminders</string>
+    <string name="channel_backup">Backup</string>
+    <string name="notif_backup_failed_title">Weekly backup could not run</string>
+    <string name="notif_backup_failed_text">The backup folder is not available (SD card removed?). Tap to choose a folder.</string>
+
+    <plurals name="notif_due_title">
+        <item quantity="one">%d order needs attention</item>
+        <item quantity="other">%d orders need attention</item>
+    </plurals>
+    <plurals name="notif_due_soon">
+        <item quantity="one">%d due in 2 days</item>
+        <item quantity="other">%d due in 2 days</item>
+    </plurals>
+    <plurals name="notif_overdue">
+        <item quantity="one">%d overdue</item>
+        <item quantity="other">%d overdue</item>
+    </plurals>
+</resources>

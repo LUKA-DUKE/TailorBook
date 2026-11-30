@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Simple tape-measure + needle mark, 108dp adaptive icon foreground. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillColor="#F2A541"
+        android:pathData="M30,62h48v12h-48z" />
+    <path
+        android:fillColor="#0B6E4F"
+        android:pathData="M36,62h2v6h-2zM44,62h2v8h-2zM52,62h2v6h-2zM60,62h2v8h-2zM68,62h2v6h-2z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,30l4,4l-30,28l-6,2l2,-6z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M72,28a3,3 0,1 1,4 4a3,3 0,1 1,-4 -4z" />
+</vector>
