@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.android)
@@ -25,7 +27,7 @@ android {
         // Fill keystore.properties (see README). If it is missing, release builds use the debug key.
         val propsFile = rootProject.file("keystore.properties")
         if (propsFile.exists()) {
-            val props = java.util.Properties().apply { propsFile.inputStream().use { load(it) } }
+            val props = Properties().apply { propsFile.inputStream().use { load(it) } }
             create("release") {
                 storeFile = rootProject.file(props.getProperty("storeFile"))
                 storePassword = props.getProperty("storePassword")
