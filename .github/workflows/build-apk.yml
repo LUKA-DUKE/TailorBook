@@ -1,10 +1,14 @@
 name: Build APK
 
 # Builds the installable APK on GitHub's computers (free), so no Android Studio is needed.
-# Run it from the "Actions" tab → "Build APK" → "Run workflow", or it runs on every push.
+# Every push to main builds a new APK and publishes it on the "Releases" page as "latest".
 on:
   push:
+    branches: [main]
   workflow_dispatch:
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -24,10 +28,34 @@ jobs:
           chmod +x gradlew
           ./gradlew test --stacktrace
 
-      - name: Build APK
+      - name: Build signed APK
         run: ./gradlew assembleRelease --stacktrace
+
+      - name: Collect APK
+        run: |
+          mkdir -p out
+          cp app/build/outputs/apk/release/*.apk out/TailorBook.apk
+          ls -la out
 
       - uses: actions/upload-artifact@v4
         with:
           name: TailorBook-APK
-          path: app/build/outputs/apk/release/*.apk
+          path: out/TailorBook.apk
+
+      - name: Publish on the Releases page (download link for the phone)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release delete latest --yes --cleanup-tag || true
+          gh release create latest out/TailorBook.apk \
+            --title "Tailor Book 1.0.${{ github.run_number }}" \
+            --notes "Install: download TailorBook.apk on the phone, tap it, allow 'Install unknown apps', then Install. Works fully offline."
+
+      - name: Keep a copy on the 'apk' branch
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b apk
+          git add TailorBook.apk
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "APK build ${{ github.run_number }} (${{ github.sha }})"
+          git push -f -q "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}" apk
